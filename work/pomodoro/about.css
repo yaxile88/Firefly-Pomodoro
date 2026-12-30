@@ -1,0 +1,33 @@
+#box[data-page=settings] .gdEntry{gap:6px;flex:none;margin-top:.45em}
+#modal #box[data-page=settings]{height:min(44em,93dvh)}
+#modal #box .abHarbor strong{color:white;text-shadow:0 1px 6px #131d41}
+@media(max-height:460px){#box[data-page=settings] .gdEntry{padding-top:.35em;margin-top:.18em}#box[data-page=settings] .gdLink{padding:.43em .25em}}
+#box[data-page=settings] .gdLink{font-size:.93em;gap:.36em;white-space:nowrap}
+#modal:has(#box:is([data-page=about],[data-page=aboutLicenses])){width:min(486px,calc(100% - 20px))}
+#modal #box:is([data-page=about],[data-page=aboutLicenses]){padding:1.35em;font-size:16px}
+#box:is([data-page=about],[data-page=aboutLicenses]) .content{gap:.65em;overflow-anchor:none}
+#box:is([data-page=about],[data-page=aboutLicenses]) .content>*{flex:none}
+.abHarbor{display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-end;gap:.35em;border-radius:18px;color:#fff;background:linear-gradient(0deg,#0a1e43ec,transparent 90%),url(assets/harbor.png) center 54%/cover;min-height:10.2em;padding:1.05em 1.25em;text-shadow:0 1px 5px #16204b}
+.abHarbor strong{font-size:1.65em;letter-spacing:.045em}
+.abHarbor span{font-size:.88em;color:#b9fff3}
+#box .abHarbor p{color:#fff8ec;margin:.18em 0 0;font-size:.89em;line-height:1.5}
+.abByline{display:flex;align-items:center;gap:.8em;padding:.25em .5em;font-size:.96em;color:#735952}
+.abByline b{color:#204f5a;font-size:1.14em}
+.abByline em{font-style:normal;margin-left:auto;border-radius:20px;color:#146459;background:#d7f4e9;padding:.45em .8em;font-size:.84em}
+.abNotice{background:#fff1df;border:1px solid #f3d2b1;border-radius:14px;padding:.8em 1em;color:#8d4b37}
+#box .abNotice p,#box .abDetail p,.abComponents li,#box .abComponents p{font-size:.91em;line-height:1.65;margin:.4em 0 0;color:#61535b}
+.abDetail{border:1px solid #ead5c3;border-radius:13px;background:#fffcf6}
+.abDetail summary,.abLic{display:flex;align-items:center;padding:.76em .9em;line-height:1.35;cursor:pointer;font-weight:700}
+.abDetail summary::-webkit-details-marker{display:none}
+.abDetail summary:after{content:"+";margin-left:auto;color:#307970}
+.abDetail[open] summary:after{content:"−"}
+.abDetail[open] summary,.abLic{color:#14665f}
+.abDetail>div{padding:0 1em 1em}
+.abLic{background:#e3f6ee;border-radius:12px}
+.abComponents ul{margin:.5em 0;padding-left:1.4em}
+#abText{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 monospace;color:#344963;background:#faf5ee;padding:1em;border-radius:12px;margin:0}
+@media(max-width:440px),(max-height:730px){
+ #modal #box:is([data-page=about],[data-page=aboutLicenses]){font-size:14px;padding:1.14em}
+ .abHarbor{min-height:9em}
+}
+@media(max-width:355px){#box[data-page=settings] .gdLink :is(i,b){display:none}}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="客服小琦">
+<meta name="app-version" content="V2.18">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b5ece0">
+<title>雾港番茄钟 · 公开版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="pom.css">
+<link rel="stylesheet" href="tasks.css">
+<link rel="stylesheet" href="stats.css">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="dates.css">
+<link rel="stylesheet" href="companion.css">
+<link rel="stylesheet" href="bond.css">
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="memory.css">
+<link rel="stylesheet" href="album.css">
+<link rel="stylesheet" href="decor.css">
+<link rel="stylesheet" href="notebook.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="simple.css">
+<link rel="stylesheet" href="about.css">
+</head>
+<body class="study">
+<noscript><style>#fileTip,#world{display:none}</style><div style="margin:12vh auto;padding:30px;background:#fffaf1;border-radius:20px;width:min(80%,420px);font:18px/1.75 system-ui;color:#47566a">雾港番茄钟<br>当前预览无法运行计时器。请下载原始 HTML 文件，用 Chrome、Edge 或 Safari 浏览器打开，并允许 JavaScript 运行。</div></noscript>
+<div id="fileTip" style="position:fixed;inset:0;display:grid;place-items:center;background:#e1f4f2;color:#355061;z-index:20;padding:28px;text-align:center;line-height:1.9"><div><strong>雾港番茄钟</strong><br>正在打开港湾…<br><small>若一直停在这里，请将 HTML 文件下载到本机，使用系统浏览器打开。</small></div></div>
+<main id="world">
+  <div class="scenery" aria-hidden="true">
+    <div class="studyArt"><svg viewBox="0 0 1670 941" preserveAspectRatio="none" aria-hidden="true">
+<g class="steam" stroke="#fffaf0" fill="none" stroke-width="5" stroke-linecap="round"><path d="M1470 742q-18-15-4-31t-3-32"/><path d="M1494 734q-9-12 1-24t-1-23"/></g>
+<g class="studyAlert" stroke="#a66248" stroke-width="3" fill="#ffcf62"><path d="M1305 325l10-41 17 7-19 37zM1326 334l32-27 9 15-37 19z"/></g>
+<text class="studySleep" x="1280" y="299" fill="#6585b5" stroke="white" stroke-width="1" font-size="46">z Z</text></svg></div>
+  </div>
+  <header>
+    <div class="logo"><i data-icon="lighthouse"></i><div><h1>雾港番茄钟</h1><div class="latinTitle"><span></span>POMODORO<span></span></div></div></div>
+    <nav aria-label="工具栏">
+      <button class="tool topPlans" data-act="plans" aria-label="今日计划" title="今日计划 · J"><i data-icon="agenda"></i><span>今日计划</span></button>
+      <button class="tool topMore" data-act="tools" aria-label="更多功能" title="更多功能" aria-haspopup="dialog"><i class="hubMark" aria-hidden="true"></i><span>更多</span></button>
+      <button class="tool square" data-act="quiet" id="quietBtn" aria-label="沉浸模式"></button>
+      <button class="tool square" data-act="audio" id="sound" title="音效" aria-label="音效"></button>
+      <button class="tool square" data-act="settings" title="设置" aria-label="设置"><i data-icon="gear"></i></button>
+    </nav>
+  </header>
+  <section id="agendaDock" aria-label="计划和重要日">
+    <button id="openPlans" data-act="plans" aria-label="今日计划">
+      <span class="plPageIcon" aria-hidden="true"><i data-icon="calendar"></i><b id="dockDay"></b></span>
+      <span class="dockCopy"><span><strong id="planText">今日计划</strong><small id="planCount"></small></span><span id="planLine"></span></span>
+    </button>
+    <button id="openDates" data-act="dates" aria-label="倒数日">
+      <i data-icon="wish"></i>
+      <span class="dockCopy"><strong id="dateText">倒数日</strong><span id="dateLine"></span></span>
+    </button>
+  </section>
+  <section class="console" id="panel" aria-label="值班计时器">
+    <div class="inside">
+      <div class="panelHead">
+        <button class="job" data-act="job" title="任务清单"><i data-icon="tasks"></i><span id="job">专注值班</span><i data-icon="pencil" id="pencil"></i></button>
+        <button id="hearts" data-act="lives" title="查看爱心规则"></button>
+      </div>
+      <div class="divider"></div>
+      <button id="pomRow" data-act="cycle"><span id="pomDots"></span><span id="pomPhase"></span><span id="pomHint"></span><i data-icon="down"></i></button>
+      <div id="digits" role="timer" aria-label="25:00"></div>
+      <div id="presets" class="presetRow">
+        <button data-act="length" data-value="15">15 分钟</button>
+        <button data-act="length" data-value="25" class="chosen">25 分钟</button>
+        <button data-act="length" data-value="45">45 分钟</button>
+        <button data-act="custom">自定义</button>
+      </div>
+      <div class="progressArea" hidden id="progressArea">
+        <div id="stage"><span></span><button data-act="mini" id="mini" title="打开计时小窗"><i data-icon="mini"></i>小窗</button><span></span></div><div class="progress"><div id="fill"></div></div>
+      </div>
+      <button class="method" data-act="mode" id="method">
+        <i data-icon="binoculars"></i><span id="methodTitle">巡查方式</span>
+        <span id="chosenMode">随机点名</span><i data-icon="down"></i>
+      </button>
+      <div class="actions" id="actions"><button class="primary" data-act="start"><i data-icon="play"></i>开始值班</button></div>
+    </div>
+  </section>
+  <section class="guide" aria-label="值班搭档">
+    <div class="speech">
+      <button class="speaker" id="bondButton" data-act="bond" aria-haspopup="dialog" title="查看好感度和来信"><i data-icon="heart" aria-hidden="true"></i><span id="speaker">流萤</span></button>
+      <button id="line" data-act="chat" title="和搭档聊天" aria-live="polite">开拓者，你来啦。<br>今天也一起吗？</button>
+      <button id="memoryBtn" data-act="memory" aria-label="记忆与互动" aria-haspopup="dialog"><span aria-hidden="true"></span><b>记忆</b></button>
+    </div>
+    <button class="buddy" data-act="pat" title="摸摸头" aria-label="摸摸头"><span class="actor"><img id="sprite" draggable="false" src="assets/captain.png" alt="流萤"><span class="lids" aria-hidden="true"></span><span class="frame"></span></span></button>
+    <button class="treatSpot" data-act="snacks" aria-haspopup="dialog" aria-label="请流萤吃点心"><span class="treatPlate" aria-hidden="true"></span></button>
+  </section>
+  <footer>
+    <button class="stats" data-act="stats" aria-label="查看专注统计">
+      <span><i data-icon="tomato"></i>今日 <b id="pomCount"></b></span><em></em><span><i data-icon="clock"></i>专注 <b id="today">0</b> 分钟</span><em></em>
+      <span><i data-icon="flame"></i>连续 <b id="streak">0</b> 天</span>
+    </button>
+    <div class="footRight"><button data-act="notes" class="help" id="noteBtn" aria-label="随手记" title="随手记 N"><i data-icon="pen"></i><span>随手记</span></button>
+  </div></footer>
+  <section id="immersion" aria-label="沉浸模式">
+    <button data-act="scene" aria-label="窗外与灯光" aria-haspopup="dialog"></button>
+    <div class="timeStack"><span id="immersiveClock" role="timer"></span><small id="immersionState"></small></div>
+    <button data-act="focusToggle"></button>
+    <button data-act="quiet" title="退出沉浸模式 · Esc" aria-label="退出沉浸模式"><i data-icon="shrink"></i></button>
+    <span class="immersionTrack" aria-hidden="true"></span>
+  </section>
+  <div id="notice" role="status"></div>
+  <div id="bondGain" role="status"></div>
+</main>
+<section id="sizeBar" hidden aria-label="房间缩放"><label for="sizeRange">房间缩放 <b id="sizeNum"></b></label><input type="range" min="100" max="125" step="5" id="sizeRange"><button id="normalSize">重置</button><button id="sizeDone">完成</button></section>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="box" id="box"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="graphics.js"></script>
+<script src="notebook.js"></script>
+<script src="story.js"></script>
+<script src="guide.js"></script>
+<script src="about.js"></script>
+<script src="sensor.js"></script>
+<script src="manifest.js"></script>
+<script src="vault.js"></script>
+<script src="engine.js"></script>
+<script src="vision.js"></script>
+<script src="pom.js"></script>
+<script src="tasks.js"></script>
+<script src="stats.js"></script>
+<script src="planner.js"></script>
+<script src="dates.js"></script>
+<script src="bond.js"></script>
+<script src="light.js"></script>
+<script src="weather.js"></script>
+<script src="scene.js"></script>
+<script src="keepsakes.js"></script>
+<script src="memory.js"></script>
+<script src="medals.js"></script>
+<script src="postcards.js"></script>
+<script src="album.js"></script>
+<script src="gallery.js"></script>
+<script src="deskGoods.js"></script>
+<script src="windowGoods.js"></script>
+<script src="lampGoods.js"></script>
+<script src="stationery.js"></script>
+<script src="decor.js"></script>
+<script src="game.js"></script>
+<script src="watch.js"></script>
+<script src="treats.js"></script>
+<script src="companion.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>
+
+

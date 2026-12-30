@@ -1,0 +1,96 @@
+/* The name opens the letters. The rest of the bubble is still a chat button. */
+.study #world .speech{cursor:default}
+.study #world #bondButton{gap:.32em;padding:.27em .75em .29em .48em;min-width:5.35em;max-width:16vw;font-size:.95em;letter-spacing:0}
+.study #world #speaker{min-width:0;max-width:none}
+.study #world #bondButton i{position:static;width:1.32em;filter:drop-shadow(0 1px #fff)}
+.study #world #bondButton.unread i:after{content:"";position:absolute;top:-.13em;right:-.11em;width:.54em;aspect-ratio:1;background:#ed766a;border:1.3px solid #fff9eb;border-radius:50%}
+.study #world #line{font-weight:inherit;text-align:left;overflow-wrap:anywhere;min-width:0}
+.study #world #line:hover,.study #world #bondButton:hover{filter:none;color:#39767b}
+.study #world #bondButton:focus-visible,.study #world #line:focus-visible,[data-page=bond] button:focus-visible,.bondStrip:focus-visible{outline:2px solid #458982;filter:none;border-radius:12px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .study #world #bondButton{max-width:92%;top:-1.34em;left:.62em;font-size:1em}
+ .study #world .speech{padding-top:1.05em}
+ .study #world #line{width:100%}
+}
+@media (max-height:570px) and (orientation:landscape) and (min-width:540px){
+ .study #world #bondButton{max-width:16vw;font-size:1.08em}
+ .study #world .speech{padding-top:.35em}
+ .study #world #line{width:auto}
+}
+#bondGain,.bondReward{display:flex;align-items:center;justify-content:center;gap:.36em;border:1.5px solid #eab6b1;background:#fff5ee;color:#a54a5f;font-weight:700;border-radius:20px;font-size:clamp(13px,2.1vh,17px);padding:.36em .72em;line-height:1.45;max-width:96%}
+#bondGain{position:absolute;pointer-events:none;z-index:3;opacity:0;box-shadow:0 3px 6px #80415523;width:max-content;max-width:85vw;font-size:clamp(12px,3.4vw,16px)}
+#bondGain:empty{display:none}
+#bondGain.visible{opacity:1}
+body:not(.still) #bondGain.visible{animation:bondFloat .42s ease-out both}
+@keyframes bondFloat{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body:not(.still) #bondGain.visible{animation:none}}
+.bondReward{align-self:center;text-align:center}
+.bondStrip,.bondTag,.bondOpen,.bondTop,.mailHead,.bondHero,.treatBond,#bondNote b,#bondRules>div{display:flex;align-items:center}
+.bondStrip{width:100%;padding:.66em .73em;gap:.9em;border-radius:1em;color:#914c62;font-weight:700;background:linear-gradient(118deg,#fff1ec,#fff7f4);border:1px solid #f0c8c1;font-size:clamp(13px,3.5vw,16px)}
+.bondStrip:hover:not(:disabled),.bondMail:hover:not(:disabled){filter:none;background:#ffece7}
+.bondTag,.bondOpen,.treatBond{gap:.26em}
+.bondOpen{font-size:.9em}
+.bondOpen i[data-icon]{width:.93em;rotate:-90deg}
+.bondScale{flex:1;min-width:0;display:grid;gap:.38em}
+.bondTop,.mailHead{justify-content:space-between;gap:.35em}
+.bondTop{font-size:.93em;font-variant-numeric:tabular-nums;line-height:1.36}
+.bondTop span{font-size:.9em;font-weight:600}
+.bondTrack{display:block;overflow:hidden;width:100%;height:.6em;border-radius:1em;background:#f6dcd9;box-shadow:inset 0 1px 2px #d4938f55}
+.bondTrack span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffb19a,#f17d98);box-shadow:inset 0 -1px #c9597977}
+.snackCard .price{gap:.16em}
+.snackCard .price i[data-icon]{width:1.2em}
+.treatBond{gap:.1em;margin-left:.35em;font-size:.87em;color:#a54e63}
+#modal:has([data-page=bond]){width:min(466px,calc(100vw - 20px))}
+#modal .box[data-page=bond]{padding:clamp(17px,4.8vw,25px);font-size:clamp(14px,3.85vw,16px);color:#515973}
+[data-page=bond] .dialogHeader{font-size:1.36em;border:0;margin-bottom:0}
+[data-page=bond] .content{gap:.72em;padding:1px 2px 2px}
+[data-page=bond] .dialogBtns{gap:.75em}
+#modal [data-page=bond] .dialogBtns button{font-size:1.05em;min-height:45px}
+[data-page=bond] .primary{flex:1.45}
+.bondHero{padding:.75em .94em;gap:.85em;background:linear-gradient(118deg,#ffede4,#fff5ef);border:1px solid #efc9bc;color:#944960;border-radius:1.2em}
+.bondPortrait{position:relative;flex-shrink:0;width:4.6em;height:auto;aspect-ratio:1;background:#fffbf3;border:3px solid #fffef7;box-shadow:0 0 0 1.5px #e8b09e,0 3px 6px #97604633;border-radius:50%}
+.bondHero .bondTop{font-size:1.16em}
+.bondHero small{font-size:.83em;color:#925861;font-weight:550;line-height:1.4}
+.mailHead{margin-top:.28em;line-height:1.4}
+.mailHead b{font-weight:800;overflow-wrap:anywhere}
+.mailHead small{font-size:.84em;color:#796674;flex-shrink:0}
+.bondLetters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4em}
+.bondMail{display:flex;flex-direction:column;gap:.18em;padding:.15em 0 .4em;border-radius:1em;color:#91614b;font-size:.9em;font-weight:700;--mail:#ffdaac;--flap:#fff1cc;border:1.5px solid transparent}
+.envelope{width:2.6em;max-width:90%}
+.bondMail.sealed{--mail:#eae3de;--flap:#fffaf2;color:#897872}
+.bondMail[aria-pressed=true]{color:#36726e;background:#e4f8ee;border-color:#83bfb4;--mail:#afe8d9;--flap:#e7fff4}
+#bondNote{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:6.45em;margin-top:.22em;padding:.9em 1.08em .55em;line-height:1.72;color:#77504d;border-radius:.56em 1.2em .56em .8em;font-size:.96em;border:1px solid #f0dac2;background:repeating-linear-gradient(transparent 0 calc(1.72em - 1px),#f2dfcd99 calc(1.72em - 1px) 1.72em) 0 .78em,#fffaef;box-shadow:0 2px 0 #f7e9dc}
+#bondNote:before{content:"";position:absolute;top:-.4em;left:9%;width:3.7em;height:.78em;rotate:-5deg;background:repeating-linear-gradient(110deg,#8fcfcf99 0 6px,#b3e4da91 6px 10px)}
+#bondNote b{justify-content:flex-end;gap:.25em;color:#ae6262;font-size:.94em;overflow-wrap:anywhere}
+#bondNote b i{width:1.16em}
+#bondNote.sealed{color:#806857;text-align:center}
+#bondNote.sealed b{justify-content:center}
+#bondRules{font-size:.91em;display:grid;gap:.5em}
+#bondRules>div{gap:.45em;line-height:1.42}
+#bondRules span{min-width:5.15em}
+#bondRules b{color:#33736e;font-weight:650}
+#bondRules small{margin-left:auto;font-size:.96em;white-space:nowrap;color:#746577}
+@media(max-width:360px){
+ .bondStrip{gap:.45em;font-size:12px;padding-inline:.6em}
+ .bondHero{padding:.7em;gap:.7em}
+ .bondPortrait{width:3.75em}
+ #bondRules span{min-width:4.18em}
+ #bondRules>div{gap:.32em}
+ .bondLetters{gap:.2em}
+}
+@media(max-height:660px){
+ #modal .box[data-page=bond]{padding:16px 18px;font-size:14px}
+ [data-page=bond] .content{gap:.5em}
+ [data-page=bond] .dialogHeader{padding-bottom:.39em}
+ [data-page=bond] .dialogBtns{margin-top:.65em}
+ .bondHero{padding:.58em .8em}
+ .bondMail{padding:.08em 0 .28em}
+ .envelope{width:2.3em}
+ #bondRules{gap:.32em}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #bondGain{font-size:12px;padding:.29em .55em}
+}
+@media(min-width:540px) and (max-width:690px) and (max-height:570px) and (orientation:landscape){
+ .study #world .speech{left:34%;max-width:36vw}
+}

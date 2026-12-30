@@ -1,0 +1,76 @@
+#box[data-page^=date] .content{gap:12px;padding-inline:3px}
+#box[data-page^=date] .dialogBtns button{font-size:18px;letter-spacing:0;min-height:48px}
+#box[data-page^=date] .content:focus-visible,#box[data-page^=date] :focus-visible{outline:2px solid #278985;outline-offset:1px}
+#box[data-page^=date] .content p{font-size:14px;margin:0}
+.edSection{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.edSection h3{font-size:16px;color:#555c72}
+.edSection h3 small{border-radius:12px;font-size:12px;background:#f6e8dc;color:#94635a;padding:2px 7px}
+.ed-star{--ed-bg:#fff2cd;--ed-color:#976236}
+.ed-cake{--ed-bg:#ffebe7;--ed-color:#a54650}
+.ed-book{--ed-bg:#e3effe;--ed-color:#41688c}
+.ed-ship{--ed-bg:#e0f5ed;--ed-color:#2a6b68}
+.edRow,.edPick{background:#fffefa;border:1.5px solid #e6d6cf;border-radius:16px}
+.edRow{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;padding:4px;gap:2px}
+.edRow.edPinned{border-color:#679f9b;box-shadow:0 2px 0 #50928921}
+.edPin{width:36px;min-height:43px;align-self:center;border-radius:14px;color:#b6aaa9}
+.edPin[aria-pressed=true]{color:#28887d;background:#e9faf5}
+.edPin:hover{background:#f6efe7}
+.edPin svg{width:19px}
+.edEdit{display:grid;align-items:center;grid-template-columns:37px minmax(0,1fr) max-content;gap:9px;color:var(--ink);font-size:16px;text-align:left;padding:7px 4px 7px 6px;border-radius:13px}
+.edBadge{display:grid;place-items:center;border-radius:14px;background:var(--ed-bg);width:37px;height:37px}
+.edBadge svg{width:25px}
+.edEvent{display:grid;gap:5px;min-width:0}
+.edEvent bdi,.edConfirm{overflow-wrap:anywhere;line-height:1.4}
+.edEvent small{color:#6e6c7b;font:500 13px/1.4 var(--body)}
+.edLeft{font-size:13px;color:var(--ed-color);text-align:right;white-space:nowrap}
+.edLeft b{font-size:20px;font-weight:800}
+.edName,.edChoose{font-size:16px}
+.edName{margin-bottom:-6px}
+#box[data-page=dateEdit] input[type=text],#edWhen{margin:0;border:1.5px solid #dac6bd;background:#fff;border-radius:14px}
+.edChoose,.edChecks{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.edChoose label{flex:none}
+#edWhen{padding:9px 12px;min-height:44px;box-sizing:border-box;font:600 16px var(--body);color:#445874;max-width:76%;min-width:0;flex:1;color-scheme:light}
+.edShortcuts{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.edQuick{background:#f6eee8;color:#725965;min-height:34px;font-size:14px;padding:0 13px;border-radius:20px}
+.edQuick:hover{background:#e1f5ee;color:#266563}
+.edThemes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.edPick{display:flex;gap:4px;color:var(--ed-color);font-size:15px;padding:9px 3px}
+.edPick svg{width:22px;flex:none}
+.edPick[aria-pressed=true]{background:var(--ed-bg);border-color:var(--ed-color);box-shadow:inset 0 -2px 0 #55445e0f}
+.edChecks{flex-wrap:wrap;padding:0 3px}
+.edChecks label{display:flex;align-items:center;min-height:36px;gap:6px;font-size:16px;cursor:pointer}
+.edChecks input{width:19px;height:19px;accent-color:#217b71;cursor:pointer;flex:none;margin:0}
+.edNotice{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-radius:15px;padding:12px 14px;background:#eaf7f2;color:#2d6b68;font-size:15px;line-height:1.5}
+#box .edNotice strong{color:#206563}
+.edNotice b{font-size:21px}
+.edNotice small{width:100%;font-size:13px}
+.edDelete{align-self:center;min-height:35px;color:#ad4353;font-size:15px}
+#box .dialogBtns .edDanger{background:linear-gradient(#ffded1,#ffb8b2);color:#933546;border-color:#c37a7b;box-shadow:0 3px #bf8381}
+@media(max-width:390px){
+  #box[data-page^=date] .dialogBtns button{font-size:16px}
+  .edEdit{gap:6px;padding-inline:2px;font-size:15px;grid-template-columns:30px minmax(0,1fr) max-content}
+  .edBadge{width:30px;height:32px;border-radius:12px}
+  .edBadge svg{width:22px}
+  .edEvent small,.edLeft{font-size:12px}
+  .edLeft b{font-size:17px}
+  .edChecks label{font-size:14px;gap:5px}
+  .edQuick{padding:0 10px;font-size:13px}
+  .edShortcuts{gap:6px}
+  .edPick{font-size:14px;gap:2px}
+  .edPick svg{width:18px}
+  .edNotice{font-size:14px;padding:10px}
+}
+@media(max-width:345px){
+  .edPick{flex-direction:column}
+  .edChecks label{font-size:13px}
+  .edChecks input{width:16px;height:16px}
+  .edQuick{padding:0 8px}
+}
+@media(max-height:630px){
+  #box[data-page^=date]{padding:17px}
+  #box[data-page^=date] .dialogHeader{font-size:18px;padding-bottom:8px;margin-bottom:8px}
+  #box[data-page^=date] .dialogBtns{margin-top:8px}
+  #box[data-page^=date] .dialogBtns button{min-height:40px}
+  #box[data-page^=date] .content{gap:9px}
+  .edDelete{min-height:28px}
+}

@@ -1,0 +1,89 @@
+/* One quiet toolbar above the desk. Only populated calendar items need a separate card. */
+#world header nav{background:#fffbf3f5;border:1px solid #c59c865e;border-radius:3em;align-items:center;gap:.12em;padding:.25em .4em;box-shadow:0 4px 16px #673f4020;backdrop-filter:blur(9px)}
+#world header nav .tool{background:transparent;box-shadow:none;border:none;height:2.24em;font-size:.96em;min-width:2.3em;width:auto;padding:0 .7em;gap:.45em}
+#world header nav .square{width:2.32em;padding:0}
+#world header nav .tool:hover,#world header nav .tool:focus-visible{background:#60bdb829}
+#world header .hubMark{display:block;width:1.05em;height:1.05em;position:relative;color:#428680}
+.hubMark:after{content:"";position:absolute;inset:0 auto auto 0;width:.44em;height:.44em;box-shadow:.61em 0,0 .61em,.61em .61em;background:currentColor;border-radius:.13em}
+#world header nav .topMore{margin-right:.22em}
+#world header nav .topMore:after{content:"";position:absolute;right:-.18em;top:23%;height:54%;border-right:1px solid #aa95955c}
+#world .latinTitle{display:none}
+#world .logo h1{font-size:1.5em}
+#world .logo>i{width:2.42em}
+#world #agendaDock:not(.withPlans,.withDate),#agendaDock:not(.withPlans) #openPlans,#agendaDock:not(.withDate) #openDates,#agendaDock:not(.withDate) #openPlans:after{display:none}
+#world #agendaDock:not(.withPlans.withDate){grid-template-columns:1fr;width:min(24vw,17em)}
+#world #agendaDock{box-shadow:0 4px 14px #5e3b4822;border-width:1px}
+#world #agendaDock button{padding-block:.58em}
+#world .inside:before,#world .divider{display:none}
+#world .inside{border-width:1px;box-shadow:0 10px 36px #4d354530,0 2px 5px #77493a1a}
+#world #pomRow{margin-top:.72em}
+#world .method{border:0;box-shadow:none;background:transparent;padding-inline:.45em;margin:.55em 0 .65em}
+#world .method:not(:disabled):hover{background:#79bdb81c}
+#world .stats,#world .help{box-shadow:0 3px 12px #46372b22;border-width:1px}
+body:not(.timerLive) #world .footRight{display:none}
+body[data-light-phase=night] #world header nav{background:#292f4bec;border-color:#e6cabf77}
+body[data-light-phase=night] #world header .hubMark{color:#b4ebe1}
+body[data-light-phase=night] #world .method{background:transparent}
+#modal:has(#box:is([data-page=tools],[data-page=settings])){width:min(466px,calc(100% - 20px))}
+#modal #box:is([data-page=tools],[data-page=settings]){font-size:16px;padding:1.35em}
+.hubGroup h3,#box[data-page=settings] h3{font-size:.92em;color:#86645a;margin:0}
+.hubGroup>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.34em;margin-top:.3em}
+.hubItem{display:flex;flex-direction:column;gap:.6em;color:#46536a;font-size:.89em;line-height:1.3;border-radius:14px;padding:.76em 0}
+.hubItem i{width:2.05em}
+.hubItem span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hubItem:hover,.hubItem:focus-visible,.prefJump:hover,.prefTabs button:hover{background:#daf3ea}
+.hubGroup+.hubGroup{border-top:1px solid #eddacb;padding-top:.8em}
+.prefTabs{display:flex;flex:none;gap:2px;background:#f3eae2;padding:4px;border-radius:15px}
+.prefTabs button{flex:1;color:#786160;padding:.65em 0;border-radius:12px}
+.prefTabs button[aria-pressed=true]{background:#28796f;color:white}
+.prefJump{flex:none;display:flex;justify-content:flex-start;border:1px solid #e9d1bd;background:#fffdf9;color:#475573;border-radius:15px;text-align:left;padding:.8em .85em;gap:.88em;line-height:1.35}
+.prefJump i{width:1.8em;flex:none}
+.prefJump small{display:block;font-size:.81em;color:#746562;margin-top:.3em;font-weight:500}
+.prefJump b{margin-left:auto;color:#268278;font-size:1.45em}
+#box[data-page=settings] .gdEntry{padding-top:.8em;border-top:1px solid #eddbcc}
+#box[data-page=settings] .row .tiny{max-width:62%;overflow-wrap:anywhere}
+@media(max-width:930px){
+ #world header nav .tool{padding:0 .55em;height:2.5em}
+ #world header nav .square{padding:0}
+ #world header nav .topMore span{display:inline}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #world header nav .tool{min-width:2.52em}
+ #world #agendaDock:not(.withPlans.withDate){width:min(82vw,22em)}
+ #world .logo h1{font-size:1.36em}
+ #world header nav .topPlans span{display:none}
+}
+@media(orientation:portrait){
+ #world #agendaDock:not(.withPlans,.withDate) + #panel{top:max(78px,13.5%)}
+}
+@media(max-width:420px),(max-height:690px){
+ #modal #box:is([data-page=tools],[data-page=settings]){font-size:14px;padding:1.15em}
+ .hubItem{font-size:.92em}
+ #box:is([data-page=tools],[data-page=settings]) .content{gap:10px}
+}
+@media(max-width:365px){
+ #world header nav .topMore span{display:none}
+ #world header nav .tool{padding:0 .38em}
+ #world header nav .square{padding:0}
+ .hubItem{font-size:12px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #world #agendaDock:not(.withPlans.withDate){width:29vw}
+}
+#world header nav .tool.topMore{white-space:nowrap;width:auto}
+#world header nav .tool.topMore i{flex:none}
+body[data-light-phase=night] #world header nav .tool{box-shadow:none;background:transparent;border:none;color:#fff5df}
+body[data-light-phase=night] #world header nav .tool:hover{background:#c8fff321}
+#modal #box[data-page=settings]{height:min(40em,92dvh)}
+#box[data-page=settings] .content{flex:1}
+#box[data-page=settings] .gdEntry{margin-top:auto}
+#box[data-page=settings] .prefTabs{position:sticky;top:0;z-index:2}
+#box[data-page=settings] .content>*{flex-shrink:0}
+@media(max-width:760px) and (orientation:portrait){
+ #world header nav .tool{min-width:2.8em;height:2.85em}
+ #world header nav .topMore{padding-inline:.7em}
+}
+@media(max-width:345px){
+ #world header nav .tool{min-width:2.54em;height:2.52em}
+ #world header nav .topMore{padding-inline:.35em}
+}

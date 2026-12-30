@@ -1,0 +1,154 @@
+/* Light, precipitation, steam and reactions share the art's crop and zoom. */
+.study .studyArt{isolation:isolate}
+.studyArt>.roomLight,.studyArt>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.studyArt>svg{z-index:4}
+.study[data-light-phase=dawn]{--skyTint:#ffbad946}
+.study[data-light-phase=dusk]{--skyTint:#ce667566}
+.study[data-light-phase=night]{--skyTint:#172551cf}
+.study[data-weather=rain]{--overcast:#374e8b55}
+.study[data-weather=snow]{--overcast:#85c6ff4d}
+.study .scenery:before{background-image:linear-gradient(var(--skyTint,#0000),var(--skyTint,#0000)),linear-gradient(var(--overcast,#0000),var(--overcast,#0000)),linear-gradient(#fff2d437,#f5ccaccf),url(assets/room.png);background-size:cover,cover,cover,max(194%,178dvh) auto}
+.study[data-light-phase=night] .logo h1,.study[data-light-phase=night] .latinTitle{color:#fff6db;text-shadow:0 2px 4px #152047}
+.study[data-light-phase=night] .logo h1{-webkit-text-stroke:.14em #363b60}
+.study[data-light-phase=night] .logo i{filter:drop-shadow(0 2px 1px #141836)}
+/* Muted surfaces for reading beside the lamp. Keep prompts on the usual paper. */
+[data-light-phase=night] #world :is(.speech,#agendaDock,.stats,.help,.inside){
+ color:#fff5df;border-color:#dcb793a8;background:linear-gradient(155deg,#3c4264fa,#2c304efc);
+ box-shadow:0 4px 0 #19172a52,0 6px 12px #11142a26,inset 0 -3px #171b3645
+}
+[data-light-phase=night] #world .inside{background:linear-gradient(155deg,#424969f7,#303452fa 60%,#33304dfc)}
+[data-light-phase=night] #world .inside:before{border-color:#f1cfa64d}
+[data-light-phase=night] #world .divider,[data-light-phase=night] #openPlans:after{border-color:#e2cfb957}
+[data-light-phase=night] #agendaDock button:hover{background:#ffffff15}
+[data-light-phase=night] #world :is(#planLine,#dateLine,#pomRow,#stage){color:#e0e8fb}
+[data-light-phase=night] #world :is(.wallet,.stats b,#openDates.hasDay #dateLine){color:#ffcf98}
+[data-light-phase=night] #world :is(#line:hover,#planCount,#pomHint,#pomRow>i,#chosenMode,#stage span:first-child,#mini){color:#abeddf}
+[data-light-phase=night] #digits{color:#fff4d7}
+[data-light-phase=night].resting #digits{color:#b8efdf}
+[data-light-phase=night] #digits span{text-shadow:0 .04em #bc8a8c57,0 0 .3em #ffdb8f21}
+[data-light-phase=night] #world :is(.presetRow button,.method,.secondary,.progress){color:#f3edfc;background:#505578;border-color:#8886a0}
+[data-light-phase=night] #world .presetRow .chosen{background:#386567;color:#e1fff3;border-color:#90d9c6;box-shadow:0 2px #78acac}
+[data-light-phase=night] #world .primary{background:linear-gradient(#b4e9d6,#7cc9bf);box-shadow:0 4px #477a80,inset 0 2px #fff9}
+[data-light-phase=night] nav :is([data-icon=plus],[data-icon=expand],[data-icon=mute],[data-icon=sound]) svg{stroke:#ffedcf}
+[data-light-phase=night] nav [data-icon=snow] svg,[data-light-phase=night] nav [data-icon=rain] svg{filter:brightness(1.42)}
+#sceneBtn i{width:1.48em}
+.noisePicks [data-value=weather]{grid-column:1/-1;padding-block:.64em}
+
+#modal:has([data-page=scene]){width:min(405px,calc(100vw - 24px))}
+#modal:has([data-page=scene])::backdrop{background:#15233b26;backdrop-filter:none}
+#modal [data-page=scene]{padding:1.25em 1.35em 1.4em}
+#modal [data-page=scene] .content{gap:12px}
+#modal [data-page=scene] .dialogHeader{margin-bottom:.42em}
+[data-page=scene] .dialogBtns{border-top:1px solid #eaded7;padding-top:16px;margin-top:10px}
+#modal [data-page=scene] .dialogBtns button{min-height:46px;font-size:16px}
+.skyHeading{display:flex;gap:10px;align-items:center}
+.skyHeading small,#soundHint{font-size:13px;color:#71738a;font-weight:550}
+.skyAuto,.skypick{color:#535a71;font-weight:700;font-size:15px;border:1.5px solid #e4d8cd;border-radius:15px;background:#fffcf7;transition:background .18s,border-color .18s}
+.skyAuto{margin-left:auto;font-size:14px;gap:5px;padding:7px 11px;border-radius:2em}
+.skyAuto i{width:1.22em}
+.skyRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:6px}
+.skypick{padding:4px 4px 8px;flex-direction:column;gap:6px}
+.lightSample{display:grid;place-items:center;width:100%;height:45px;border-radius:10px;overflow:hidden;isolation:isolate;position:relative;background:linear-gradient(#94c9f0,#ffedc5)}
+.lightSample:after,.lightSample:before{content:"";position:absolute;left:-35%;bottom:-19px;width:117%;height:29px;background:#579397;border-radius:50%;transform:rotate(9deg);z-index:-1}
+.lightSample:after{left:42%;bottom:-17px;transform:rotate(-13deg);background:#83bcb0}
+.lightSample i{width:26px;margin-top:-6px;filter:drop-shadow(0 1px 2px #fff5)}
+[data-value=dawn] .lightSample{background:linear-gradient(#ecb4c0,#fff0d6)}
+[data-value=dawn] .lightSample:before{background:#928bb0}
+[data-value=dusk] .lightSample{background:linear-gradient(#c182af,#ffcb82)}
+[data-value=dusk] .lightSample:before{background:#705b8a}
+[data-value=dusk] .lightSample:after{background:#93729a}
+[data-value=night] .lightSample{background:radial-gradient(circle at 19% 28%,#fff 1px,transparent 1.6px),radial-gradient(circle at 72% 38%,#fff 1px,transparent 1.6px),linear-gradient(#364377,#8190be)}
+[data-value=night] .lightSample:before{background:#2c4567}
+[data-value=night] .lightSample:after{background:#466088}
+.weatherRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.weatherRow .skypick{flex-direction:row;padding:11px 0}
+.weatherRow i{width:1.55em}
+[data-page=scene] [aria-pressed=true]{color:#296e67;border-color:#4d9e94;background:#def5eb;box-shadow:inset 0 0 0 1px #4d9e94}
+#weatherSound{align-items:center;justify-content:space-between;font-size:16px;padding:3px 1px 0;text-align:left;font-weight:650}
+#soundHint{display:block;margin-top:6px}
+.skySwitch{width:44px;padding:3px;background:#d3d1d4;border-radius:25px}
+.skySwitch:before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #594e5536;transition:transform .18s}
+[aria-checked=true] .skySwitch{background:#60b5a3}
+[aria-checked=true] .skySwitch:before{transform:translateX(19px)}
+body:has(#modal[open] [data-page=scene]) #world :is(.console,header,#agendaDock,footer,.speech){visibility:hidden}
+@media(min-width:900px) and (min-aspect-ratio:4/5){
+ #modal:has([data-page=scene]){margin-left:clamp(22px,calc(25vw - 191px),15vw)}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #modal:has([data-page=scene]){margin-top:max(2dvh,env(safe-area-inset-top))}
+ #modal [data-page=scene]{padding:1em 1.04em}
+ #modal [data-page=scene] .content{gap:9px}
+ #modal [data-page=scene] .dialogBtns{margin-top:6px;padding-top:12px}
+ #modal [data-page=scene] .dialogBtns button{min-height:40px;font-size:15px}
+ .lightSample{height:38px}
+ .weatherRow .skypick{padding:8px 0}
+}
+@media(max-width:460px){
+ #world header nav{gap:.26em;font-size:12.5px}
+ #world .tool:not(.wallet){width:2.65em}
+}
+@media(max-width:360px){
+ #world header nav{font-size:11.6px;gap:.18em}
+ #world .logo .latinTitle,#world .logo>i{display:none}
+ .skyHeading{gap:5px}
+ .skyHeading small{font-size:12px}
+ .skyRow{gap:4px}
+ .skyAuto{padding-inline:7px}
+}
+
+#immersion{display:none}
+body.study.quiet #world{min-height:0}
+body.study.quiet #world :is(header,footer,.console,.speech,#agendaDock){display:none}
+body.study.quiet .scenery:before{display:none}
+body.study.quiet #world .studyArt{inset:53% auto auto 68%;translate:-68% -53%;width:max(100%,177.47dvh);height:max(100%,56.35vw);mask-image:none;transform-origin:68% 72%}
+body.study.quiet #immersion{
+ position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;z-index:4;
+ left:50%;bottom:max(3.8%,calc(env(safe-area-inset-bottom) + 10px));translate:-50% 0;
+ padding:7px 12px;border:1px solid #fff4d385;border-radius:50px;
+ color:#fff8e8;background:#232038b8;backdrop-filter:blur(16px);box-shadow:0 4px 16px #221b3826,inset 0 1px #fff2;
+ font-size:16px
+}
+#immersion button{background:#ffffff14;border-radius:50%;height:38px;width:38px;flex:none}
+#immersion button:hover{background:#ffffff36}
+#immersion button i{width:1.2em}
+#immersion button[data-act=scene]{background:#fff7e9}
+#immersion button[data-act=scene] i{width:1.48em}
+#immersion button[data-act=focusToggle]{background:#bef1df;color:#284e4b}
+#immersion button[data-act=quiet] svg{stroke:currentColor}
+#immersion .timeStack{display:grid;justify-items:center;gap:2px;margin:0 5px;min-width:76px}
+#immersiveClock{font:750 25px/1 Soft,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#immersionState{font-size:11px;line-height:1.2;letter-spacing:.12em;color:#ffefc9}
+.immersionTrack{position:absolute;bottom:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,#9cf4d7 var(--progress),transparent 0);border-radius:2px}
+@media(max-aspect-ratio:1/1){
+ body.study.quiet #world .studyArt{left:clamp(50%,calc(79vw - 10dvh * var(--studyZoom,1)),67%)}
+ body.quiet #modal:has([data-page=scene]){margin:auto auto max(1.5dvh,env(safe-area-inset-bottom))}
+ body:has(#modal[open] [data-page=scene]) #immersion{visibility:hidden}
+}
+@media(max-height:520px){
+ body.study.quiet #immersion{scale:.86;transform-origin:bottom;bottom:2%}
+}
+@media(min-aspect-ratio:2/1){
+ body.study.quiet #world .studyArt{top:69%;translate:-68% -69%}
+ body.study.quiet #immersion{left:35%}
+}
+@media(min-width:540px) and (max-height:520px) and (orientation:landscape){
+ #modal:has([data-page=scene]){width:min(352px,51vw);margin:auto auto auto 2vw}
+ #modal [data-page=scene]{padding:12px 15px;font-size:15px}
+ #modal [data-page=scene] .content{gap:6px}
+ #modal [data-page=scene] .dialogHeader{font-size:18px;padding-bottom:4px;margin-bottom:3px}
+ #modal [data-page=scene] .dialogBtns{margin-top:3px;padding-top:6px}
+ #modal [data-page=scene] .dialogBtns button{min-height:37px;font-size:14px}
+ .skyRow{margin-bottom:0;gap:5px}
+ .skypick{gap:3px;font-size:14px;padding-bottom:5px}
+ .lightSample{height:30px}
+ .lightSample i{width:21px}
+ .weatherRow .skypick{padding:6px 0}
+ .skyHeading{gap:5px}
+ .skyHeading small{font-size:12px}
+ .skyAuto{padding:5px 7px}
+ #weatherSound{font-size:14px}
+ #soundHint{margin-top:2px}
+}
+@media(max-width:360px){
+ body.study.quiet #immersion{gap:5px;padding-inline:9px}
+}

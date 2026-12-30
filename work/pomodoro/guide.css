@@ -1,0 +1,40 @@
+.gdEntry,.gdTabs{display:flex;gap:8px;flex:none}
+.gdEntry .gdLink,.gdTabs button,.gdGo{font:inherit;font-weight:700;color:#18675e;background:#e1f7ee;border:1px solid #9bd6c6;border-radius:14px;padding:.72em .25em;flex:1;line-height:1.2}
+.gdEntry .gdLink b{font:1.3em/1 "Segoe UI Symbol",sans-serif}
+.gdEntry .gdLink:hover,.gdGo:hover,.gdTabs button:hover{background:#c3efe1}
+#modal:has(#box:is([data-page=keys],[data-page=help])){width:min(530px,calc(100% - 18px))}
+#modal #box:is([data-page=keys],[data-page=help]){height:min(765px,94dvh);font-size:16px;padding:1.32em}
+#box:is([data-page=keys],[data-page=help]) .content{gap:12px;flex:1;overflow-anchor:none}
+.gdTabs{border-radius:15px;background:#f5eae1;padding:4px;gap:3px}
+.gdTabs button{background:transparent;border:0;color:#765b58;padding:.52em 0;border-radius:12px;white-space:nowrap}
+.gdTabs button[aria-pressed=true]{color:white;background:#247b73;box-shadow:0 2px 4px #11585726}
+.gdTools{display:grid;gap:10px;flex:none}
+#box #gdQuery{font:inherit;width:100%;min-width:0;border:1px solid #e4c5b3;border-radius:12px;padding:.68em;background:#fff;color:#504358}
+.gdCats{font-size:.91em;background:transparent;padding:0}
+.gdCats button{border:1px solid #ebd8cc}
+.gdCards{display:grid;gap:8px;flex:none}
+.gdCards details,.gdGroup{background:#fffdf8;border-radius:15px;border:1px solid #efd2bc;color:#51495b}
+.gdCards summary{cursor:pointer;font-weight:bold;padding:.83em .9em;line-height:1.4;list-style:none;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.gdCards summary::-webkit-details-marker{display:none}
+.gdCards summary:after{content:"+";color:#398279;font-size:1.22em}
+.gdCards details[open]{border-color:#9bcfbd}
+.gdCards details[open] summary{color:#18655e}
+.gdCards details[open] summary:after{content:"−"}
+.gdCards details>div{padding:0 1em 1em;font-size:.94em;line-height:1.6}
+.gdCards b{color:#995530;font-size:.94em}
+.gdCards ol{margin:.62em 0 .9em;padding-left:1.4em}
+.gdCards li+li{margin-top:.4em}
+.gdCards li::marker{color:#248076;font-weight:bold}
+.gdGo{width:100%;padding:.68em}
+.gdGroup{padding:.75em .95em;flex:none}
+#box .gdGroup h3{font-size:1em;color:#16685f;margin:0 0 .25em}
+.gdGroup div{display:flex;justify-content:space-between;align-items:center;padding:.54em 0;gap:.8em;line-height:1.5;font-size:.94em}
+.gdGroup div+div{border-top:1px dashed #ead4be}
+.gdGroup kbd{font-size:.96em;line-height:1.5;font-family:inherit;font-weight:700;padding:.15em .65em;border:1px solid #d9be9f;border-radius:8px;background:#fff5df;box-shadow:0 2px #dec5ae;white-space:nowrap;text-align:center;min-width:2.3em;color:#75472c}
+#box .gdNote{font-size:.9em;line-height:1.55}
+@media(max-width:440px),(max-height:680px){
+ #modal #box:is([data-page=keys],[data-page=help]){font-size:14px;padding:1.1em}
+ .gdEntry .gdLink{font-size:14px}
+ #box #gdQuery{font-size:16px}
+}
+@media(max-height:440px){#modal #box:is([data-page=keys],[data-page=help]){padding:.7em 1em;gap:.3em}}

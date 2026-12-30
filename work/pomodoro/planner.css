@@ -1,0 +1,150 @@
+/* The two pages of the little desk calendar */
+#agendaDock{
+  position:absolute;left:70.7%;top:16.8%;translate:-50% 0;width:min(35vw,26em);
+  display:grid;grid-template-columns:1.08fr 1fr;font-size:clamp(14px,min(1.28vw,2.1vh),20px);
+  border-radius:1.28em;border:2px solid #917985;box-shadow:inset 0 2px #fff,inset 0 -4px #f4e4d8,0 4px 0 #95677336,0 7px 18px #89615c1c;
+  background:linear-gradient(110deg,#fffef8 40%,#fff6e9);isolation:isolate
+}
+#agendaDock button{min-width:0;justify-content:flex-start;text-align:left;gap:.68em;border-radius:1em;padding:.84em .9em .95em 1.03em}
+#agendaDock button:hover{background:#fff9}
+#openPlans:after{content:'';position:absolute;right:0;top:18%;height:64%;border-right:2px dashed #e8d4c5}
+.plPageIcon,#agendaDock i{display:block;width:2.3em;flex:none}
+.plPageIcon{position:relative}
+#dockDay{position:absolute;inset:44% 0 0;line-height:1.46;text-align:center;font-size:.78em;color:#525c79}
+#agendaDock #openDates i{width:2.05em;transform:rotate(-9deg)}
+.dockCopy{display:grid;gap:.22em;min-width:0;line-height:1.28}
+.dockCopy span,.dockCopy strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dockCopy span:first-child{display:flex;align-items:center;gap:.42em}
+.dockCopy strong{font-weight:800;font-size:1.08em}
+#planCount{color:#27736f;font-size:.84em;flex:none}
+#dateLine,#planLine{font-size:.88em;color:#64728a;font-weight:600}
+#openDates.hasDay #dateLine{color:#ab5b40;font-weight:800;font-size:1em}
+#openDates.isToday #dateLine{color:#aa4155}
+.quiet #agendaDock{display:none}
+#modal:has([data-page=planner]),#modal:has([data-page=planEdit]){width:min(520px,calc(100% - 20px))}
+#modal .box[data-page=planner] .content{gap:12px}
+#modal .box[data-page=planner] .dialogHeader{margin-bottom:.34em}
+.plDateNav{display:flex;align-items:center;gap:.75em;justify-content:space-between}
+.plDateNav>button{font-size:27px;width:34px;line-height:1;height:34px;background:#f6ebe3;border-radius:12px}
+.plDateNav .plToday{font-size:14px;background:#e0f6ef;color:#336b6a;border:1px solid #a9d5ca;width:auto;padding-inline:12px;border-radius:18px}
+.plDateNav label{position:relative;display:flex;align-items:center;gap:.38em;cursor:pointer;font-size:1.06em;font-weight:800}
+.plDateNav label i{width:.7em}
+.plDateNav input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;border:0}
+.plDateNav input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.plDateNav label:focus-within{outline:2px solid #479f98;border-radius:6px}
+.plWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:.25em}
+.plDay{display:grid;gap:3px;padding:7px 0 4px;border-radius:14px;border:1px solid transparent;background:#f7f3ef}
+.plDay small{color:#737688;font-size:.76em}
+.plDay b{font-size:1em;font-weight:800}
+.plDay em{height:5px;width:5px;margin:auto;border-radius:50%}
+.plDay em.marked{background:#d67c57}
+.plDay[aria-pressed=true]{border-color:#6eb2a9;background:#c9f3e9;box-shadow:0 2px #7cbbb4;color:#245d59}
+.plDay[aria-pressed=true] small{color:#386561}
+.plSummary{display:flex;gap:.75em;align-items:center;font-size:14px;color:#37766f;padding:.25em 0}
+.plSummary small{font-size:1em}
+.plSummary div{flex:1;height:7px;border-radius:12px;background:#e9e4df;overflow:hidden}
+.plSummary i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7ecfc1,#65b9ae)}
+.plBlank{background:#f7f1eb;border-radius:20px;display:grid;gap:.55em;text-align:center;justify-items:center;padding:1.4em .8em}
+.plBlank i{width:2.45em;transform:rotate(-8deg)}
+.plBlank p{max-width:20em}
+.plTimeline{position:relative;display:grid;gap:.45em;--pl-t:3.2em}
+.plTimeline:before{content:'';position:absolute;top:1em;bottom:1em;left:calc(var(--pl-t) + 1.2em);border-left:2px dashed #e6d9cd}
+.plRow{display:grid;grid-template-columns:var(--pl-t) 1.9em minmax(0,1fr) auto;align-items:center;gap:.3em;min-height:3.5em;position:relative}
+.plRow .plTime{font-size:.88em;text-align:center;line-height:1.45}
+.plTime small{display:block;font-size:.87em;color:#7f7986}
+.plRow .plTitle{padding:.55em 0 .55em .32em;min-width:0;text-align:left;align-items:flex-start;line-height:1.4;flex-direction:column;gap:.25em;word-break:break-word;overflow-wrap:anywhere}
+.plTitle bdi{max-width:100%}
+.plTitle small{font-size:.78em;color:#557c79}
+.plRow.live:before{content:'';position:absolute;inset:0;background:#e8f8f2;border-radius:14px;z-index:-1}
+.plRow.live .plTime{color:#237974}
+.plTick{width:1.42em;height:1.42em;margin:auto;border-radius:50%;background:#fffdf7;border:2px solid #b4a5a1;box-shadow:0 0 0 4px var(--paper)}
+.plTick[aria-pressed=true]{background:#b5e7d9;color:#20665e;border-color:#6aa69f}
+.plRow.complete .plTitle bdi{color:#7b8390;text-decoration:line-through}
+.plRow.complete .plTime{color:#75808e}
+.plStart{color:#21605e;background:#d5f6ed;border:1.5px solid #98c9bf;border-radius:1.7em;gap:.32em;font-size:.84em;font-weight:800;padding:.55em .75em;white-space:nowrap}
+.plStart i{width:.85em}
+.plPen{width:2em;height:2em}
+.plPen i{width:1.12em}
+.plCarry,.plDelete{color:#276967;background:#edf7f3;padding:.7em;border-radius:12px;font-size:.9em}
+.plDelete{color:#9e4656;background:#fcece7}
+.content p.plHint,.content p.plWarn{font-size:.83em;color:#637387}
+.content p.plWarn{color:#995128;overflow-wrap:anywhere}
+.plConfirm{overflow-wrap:anywhere}
+.plForm{display:grid;gap:14px}
+.plForm label:not(.pomCheck){display:grid;gap:6px;min-width:0;font-size:15px;font-weight:700}
+.plForm label input:not([type=checkbox]),.plForm select{background:#fffefa;width:100%;border:1.5px solid #dcbfb4;color:#43516b;font-size:16px;border-radius:13px;min-height:43px;min-width:0;font-family:var(--body);padding:8px 10px;box-sizing:border-box}
+.plForm .plFromTask{color:#357373}
+.plSlots,.plQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plQuick{grid-template-columns:1.25fr repeat(3,1fr);gap:6px}
+.plQuick button.choice{font-size:.82em;padding:.65em 0;flex:none}
+@media (min-width:761px) and (min-height:571px) and (min-aspect-ratio:4/5){
+ .guide{bottom:10%}
+ #agendaDock{top:14.6%;width:min(41vw,25.5em)}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #agendaDock{width:min(92vw,31em);left:50%;top:max(61px,9.8%);font-size:clamp(12px,min(3.55vw,1.74dvh),18px)}
+ #agendaDock button{padding:.59em .86em .7em;gap:.68em}
+ #world .console{top:calc(max(61px,9.8%) + 6.15em);font-size:clamp(10px,min(3.42vw,1.6dvh),18px)}
+ body.quiet #world .console{top:max(74px,13%)}
+ #agendaDock .dockCopy strong{font-size:1.05em}
+ #world .guide{width:min(39vw,20dvh)}
+}
+@media(max-width:760px) and (max-height:710px){
+ #world .console{top:calc(max(53px,9.4%) + 5.54em);font-size:clamp(9.65px,min(3.4vw,1.59dvh),11.4px)}
+ #agendaDock{top:max(53px,9.4%);font-size:12.5px}
+ #agendaDock button{padding:.43em .75em .5em}
+ .dockCopy{gap:0}
+ #world .guide{min-width:106px;width:18.2dvh}
+}
+@media(max-width:500px){
+ #modal .box[data-page^=plan]{padding:1.2em 1em}
+ .plTimeline{--pl-t:2.9em}
+ .plDateNav{gap:.35em}
+ .plDateNav label{font-size:.95em}
+ .plDay{border-radius:12px}
+ .plDay small{font-size:.8em}
+ .plForm{gap:11px}
+ .plQuick button.choice{font-size:13px}
+ #modal .plRow .plStart{font-size:13px;padding:.52em .64em}
+}
+@media(max-height:570px) and (orientation:landscape) and (min-width:540px){
+ #agendaDock{left:73%;top:13%;font-size:11px;width:min(48vw,28em)}
+ #agendaDock button{padding:.4em .7em}
+ #world .console,body.quiet #world .console{left:27%;top:51%;font-size:clamp(8.6px,2.54dvh,11px)}
+ #world .guide{left:73%;width:30dvh;min-width:98px;bottom:12%;font-size:12px}
+ #world .speech{font-size:12px}
+}
+
+
+@media(min-width:761px) and (min-height:571px) and (max-height:635px) and (min-aspect-ratio:4/5){
+ #world{min-height:570px}
+ #agendaDock{left:73%;top:14.8%;width:min(39vw,25em)}
+ #agendaDock button{padding:.6em .7em}
+ #world .guide{bottom:11%;font-size:15px}
+}
+@media(min-width:761px) and (max-width:810px) and (min-aspect-ratio:4/5){
+ #agendaDock{left:73.5%}
+}
+@media(max-height:359px) and (min-width:540px) and (orientation:landscape){
+ #world{min-height:320px}
+ #world .console,body.quiet #world .console{font-size:8.05px;top:50%}
+ #world .guide{width:27dvh;min-width:86px;bottom:14%}
+ #world .speech{font-size:11px}
+ #agendaDock{font-size:10.5px}
+}
+
+
+.plForm .plRepeat{display:grid;gap:10px;padding:12px;background:#eaf7f3;border-radius:16px}
+.plForm .plRepeat label{display:flex;align-items:center;justify-content:space-between}
+.plRepeat #plFreq{width:74%;border-color:#a7ceca}
+#plDays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#plDays label{position:relative;display:block;cursor:pointer}
+#plDays input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+#plDays span{display:grid;place-items:center;border-radius:11px;background:#fffefb;border:1px solid #ccdfdd;height:35px}
+#plDays input:checked+span{background:#97e0cf;color:#225a57;border-color:#58a69b;box-shadow:0 2px #559a96}
+#plDays input:focus-visible+span{outline:2px solid teal}
+.plRepeatInfo{background:#e4f6f1;border-radius:12px;padding:.7em}
+.xiReminder{position:fixed;top:10%;left:50%;translate:-50% 0;z-index:55;background:#fffaf1;border:2px solid #a58382;border-radius:20px;box-shadow:var(--shadow);color:#445879;padding:14px 22px;max-width:92vw;width:max-content;font-weight:bold;overflow-wrap:anywhere}
+.box .xiReminder{position:absolute;top:4%;max-width:96%}
+#modal .box[data-page=planDelete] .dialogBtns button{font-size:15px}
+

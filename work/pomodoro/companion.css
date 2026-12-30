@@ -1,0 +1,88 @@
+/* The two touch targets follow the head and uniform, even after room zoom. */
+.study .guide{pointer-events:none}
+.study .guide :is(.speech,.buddy,.treatSpot){pointer-events:auto}
+.study .guide :is(.buddy,.treatSpot){position:absolute;background:transparent;touch-action:manipulation;transform:none;border-radius:39%}
+.study .guide .buddy{border-radius:52% 51% 42% 42% / 67% 67% 37% 37%}
+.study .guide :is(.buddy,.treatSpot):focus-visible{outline:3px dashed #328582;outline-offset:2px}
+.study .treatPlate{position:absolute;display:grid;place-items:center;translate:-50% -50%;aspect-ratio:1;transition:scale .2s ease;pointer-events:auto}
+.treatPlate svg{position:relative;width:109%;height:109%;filter:drop-shadow(0 4px 2px #70280755)}
+.treatPlate .oakPiece{transition:opacity .38s}
+.treatPlate.serving .oakPiece{opacity:0;transition-duration:.12s}
+.still .treatPlate .oakPiece{transition:none}
+@media(prefers-reduced-motion:reduce){.treatPlate .oakPiece{transition:none}}
+.treatPlate span{position:absolute;right:-11%;bottom:5%;width:40%;aspect-ratio:1;display:grid;place-items:center;font:800 clamp(13px,1.9vh,20px)/1 system-ui;color:#275c59;border:1.5px solid #467975;background:linear-gradient(#defff6,#87dbcb);border-radius:50%;box-shadow:inset 0 2px #ffffffa8,0 2px #57747555}
+.treatSpot:hover .treatPlate,.treatSpot:focus-visible .treatPlate{scale:1.12}
+.study.quiet .treatPlate,.study[data-study-mood=patrol] .treatPlate,.study[data-study-mood=think] .treatPlate,.study[data-study-mood=angry] .treatPlate{display:none}
+#modal:has([data-page=snacks]){width:min(490px,calc(100vw - 20px))}
+#modal .box[data-page=snacks]{padding:clamp(16px,4.5vw,25px);color:#4e5871}
+[data-page=snacks] .content{gap:14px;padding:1px 1px 2px}
+[data-page=snacks] .dialogHeader{border:none;margin-bottom:0}
+[data-page=snacks] #dialogTitle{font-size:clamp(17px,4.6vw,23px);overflow-wrap:anywhere}
+.snackFunds,.snackFunds>span,.snackCard .price{display:flex;align-items:center}
+.snackFunds{gap:.35em;justify-content:space-between;background:#fff1dc;border-radius:15px;border:1px solid #efdac4;padding:7px 10px 8px 12px;color:#83523a;font-size:clamp(13px,3.4vw,16px);font-weight:600}
+.snackFunds>span{gap:.33em}
+.snackFunds b{font-size:1.25em;overflow-wrap:anywhere}
+.snackFunds button{font-size:.92em;white-space:nowrap;padding:.57em .85em;background:#fffaf1;color:#85502d;border-color:#deb989;box-shadow:0 2px #edc599}
+.snackFunds button:disabled{color:#895c42;background:none;box-shadow:none;border-color:transparent;opacity:.88}
+.treatRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,12px);padding:3px 1px}
+.snackCard{display:flex;flex-direction:column;gap:.35em;padding:.6em .05em .72em;background:#fffaf2;border:1.6px solid #e2cec1;border-radius:1.25em;box-shadow:0 3px #ebdcd2;color:#53526a;font-size:clamp(12px,3.45vw,16px)}
+.snackCard[aria-pressed=true]{background:linear-gradient(#f2fffc,#def5ec);border-color:#549b91;box-shadow:inset 0 0 0 1px #549b91,0 3px #89c9b9;color:#286961}
+.snackCard[aria-pressed=true]:after{content:'';position:absolute;right:6%;top:6%;width:1.33em;aspect-ratio:1;background:#489889 url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m5 10 3.4 3.3L15 6.7' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");border-radius:50%}
+.snackCard .foodArt{display:block;width:82%;max-width:105px;aspect-ratio:1}
+.foodArt svg{width:100%;height:100%;filter:drop-shadow(0 4px 2px #8e524324);transition:transform .18s}
+.snackCard:hover svg{transform:translateY(-3px)}
+.snackCard .price{gap:.3em;color:#935225;font-weight:700}
+.snackCard.favoriteRoll{grid-column:1/-1;display:grid;grid-template-columns:30% 1fr;justify-items:start;align-content:center;padding:.12em .75em .18em .3em;gap:.17em 4%;text-align:left;background:linear-gradient(110deg,#ffefd8,#fffdf5);border-color:#e5bd86}
+.favoriteRoll .foodArt{grid-row:1/4;justify-self:center;width:100%;max-width:108px}
+.favoriteRoll b{display:flex;align-items:center;gap:.52em;font-size:1.13em;align-self:end}
+.favoriteRoll .faveTag{font-size:.72em;display:flex;align-items:center;gap:.12em;background:#ffe7b6;color:#884d29;border-radius:2em;padding:.21em .6em .21em .36em;white-space:nowrap}
+.favoriteRoll small{color:#755944;font-size:.88em;font-weight:550}
+.favoriteRoll .price{align-self:start}
+.snackCard.favoriteRoll[aria-pressed=true]:after{right:.74em;top:.68em}
+.favoriteRoll[aria-pressed=true]{background:linear-gradient(106deg,#d8f5ea,#f6fffb 72%);border-color:#549b91}
+.favoriteRoll[aria-pressed=true] small{color:#486967}
+.snackCard:not(.favoriteRoll) .foodArt{max-width:90px}
+@media(max-height:650px){
+ #modal .box[data-page=snacks]{padding:15px 17px}
+ #modal [data-page=snacks] .content{gap:8px}
+ .snackCard:not(.favoriteRoll) .foodArt{width:72%;max-width:68px}
+ .snackCard.favoriteRoll .foodArt{max-width:84px}
+ #modal [data-page=snacks] .dialogBtns{margin-top:10px}
+}
+@media(max-width:360px){
+ .favoriteRoll b{gap:.3em;font-size:1.05em}
+ .favoriteRoll small{font-size:.91em}
+ .snackCard.favoriteRoll[aria-pressed=true]:after{right:.44em;top:.48em}
+}
+.snackNote{text-align:center;font-size:clamp(13px,3.3vw,15px);color:#517570;font-weight:600}
+.snackNote.shortage{color:#975139}
+#modal [data-page=snacks] .dialogBtns{gap:12px}
+#modal [data-page=snacks] .dialogBtns button{font-size:clamp(15px,4vw,18px);min-height:46px}
+#modal [data-page=snacks] .dialogBtns .primary{flex:1.6;gap:.3em}
+#modal [data-page=snacks] .primary:disabled{filter:grayscale(.85);opacity:.63}
+@media(max-height:520px){
+ #modal .box[data-page=snacks]{padding:14px 18px}
+ #modal [data-page=snacks] .foodArt{width:15vh}
+ #modal [data-page=snacks] .content{gap:7px}
+ #modal [data-page=snacks] .dialogHeader{padding-bottom:5px}
+ #modal [data-page=snacks] .dialogBtns{margin-top:8px}
+ .snackCard{font-size:13px;gap:2px;padding:.35em 0}
+ .snackFunds{padding-block:1px}
+}
+@media(max-height:520px) and (min-width:530px){
+ #modal:has([data-page=snacks]){width:min(650px,calc(100vw - 18px))}
+ #modal [data-page=snacks] .content{display:grid;grid-template-columns:1.25fr 1fr;align-content:start;gap:6px 9px}
+ #modal [data-page=snacks] :is(.snackFunds,.bondStrip){padding:4px 8px;font-size:clamp(12px,2.35vw,15px);gap:6px}
+ #modal [data-page=snacks] .snackFunds button{padding:.4em .5em}
+ #modal [data-page=snacks] :is(.treatRow,.snackNote){grid-column:1/-1}
+ .treatRow{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .snackCard.favoriteRoll{display:flex;grid-column:auto;padding:.35em 0;gap:2px;text-align:center}
+ .favoriteRoll b{font-size:1em;align-self:center}
+ .favoriteRoll small{display:none}
+ .favoriteRoll .price{align-self:center}
+ .favoriteRoll .faveTag{position:absolute;left:4px;top:4px;font-size:11px;padding:.2em .45em}
+ .favoriteRoll .faveTag i{display:none}
+ #modal [data-page=snacks] .foodArt{width:clamp(44px,16vh,78px)}
+ #modal [data-page=snacks] .dialogBtns button{min-height:clamp(36px,10.5vh,44px)}
+ .snackNote{font-size:13px}
+}

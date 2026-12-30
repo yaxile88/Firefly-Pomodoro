@@ -1,0 +1,172 @@
+/* All six anchors live on the same scaled surface as the books and lamp. */
+.roomPiece{position:absolute;pointer-events:none;z-index:0}
+body.study:not(.quiet) #world:has(.roomPiece[data-slot=cup]) footer{justify-content:flex-start;gap:.54em}
+.roomPiece>svg,.decorFrame,.decorFrame>span>*,.decorFrame>svg,.decorSample>svg,#decorTabs button>span>svg{display:block;width:100%;height:100%}
+.decorFrame{position:relative;aspect-ratio:172/126}
+.decorFrame>span{position:absolute;inset:25% 9.4% 13.3% 8.9%;overflow:hidden;background:#47495b}
+.decorFrame>span>*{object-fit:cover}
+.roomPiece[data-slot=frame]{filter:drop-shadow(1px 3px 2px #753f4244)}
+.roomPiece[data-slot=window]{z-index:3;transform-origin:50% 0;animation:hangingBell 6.8s ease-in-out infinite alternate;filter:drop-shadow(1px 3px 2px #433a512b)}
+@keyframes hangingBell{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+[data-light-phase=night] .roomPiece[data-slot=window]{filter:brightness(.84) drop-shadow(0 0 5px #fab97458)}
+.roomPiece[data-object=jar]:before{content:"";position:absolute;inset:-23%;border-radius:50%;background:radial-gradient(closest-side,#fff4a49c,transparent);z-index:-1;opacity:.45}
+[data-light-phase=night] .roomPiece:is([data-slot=desk],[data-slot=pen]){z-index:3;filter:brightness(.74) saturate(.85)}
+[data-light-phase=night] .roomPiece[data-object=jar]{filter:drop-shadow(0 0 9px #ffcf5855)}
+[data-light-phase=night] .roomPiece[data-object=jar]:before{opacity:1;inset:-45%;background:radial-gradient(closest-side,#fff6acac,#ffd25c33 48%,transparent)}
+[data-light-phase=night] .roomPiece[data-object=jar]:after{content:"";position:absolute;z-index:-1;inset:69% -34% -18%;background:radial-gradient(closest-side,#ffc6417a,transparent)}
+.roomPiece .decorFirefly{animation:bottleGlow 3s ease-in-out infinite alternate}
+@keyframes bottleGlow{from{opacity:.37}to{opacity:1}}
+.roomPiece .decorFirefly:nth-of-type(2n){animation-delay:-2s}
+.decorEntry{display:flex;align-items:center;gap:.54em;padding:.48em .67em;font-size:16px;color:#795246;background:linear-gradient(115deg,#fff2da,#fff5eb);border-radius:1em;border:1px solid #e9c8a8}
+.decorEntry>svg{width:2em;height:2em}
+.decorEntry small{margin-left:auto;font-weight:600;color:#946146}
+.decorEntry i[data-icon]{width:1em;rotate:-90deg}
+[data-page=scene] .decorEntry{padding:.34em .66em;font-size:15px}
+body.decorOpen #world :is(header,footer,.console,#agendaDock,.guide,#immersion,#bondGain){visibility:hidden}
+body.study.decorOpen #world .studyArt{inset:0;width:100%;height:100%;translate:none;mask-image:none;transform:none}
+#modal:has([data-page=decor]){--shopW:min(440px,36vw);width:var(--shopW);margin:auto auto auto 3vw}
+#modal:has([data-page=decor])::backdrop{background:#362c4130;backdrop-filter:none}
+#modal .box[data-page=decor]{
+ --pine:#236c69;--brown:#764737;--gold:#a76029;
+ padding:1.3em 1.28em 1.53em;font-size:clamp(14px,1.3vw,16px);
+ background:linear-gradient(160deg,#fff8ea,#fffcf7 27%,#fff9ed);
+ border-color:#946b61;color:#534f62;box-shadow:inset 0 -5px #eed7be,0 6px #71423930,0 10px 30px #63341d29
+}
+#modal [data-page=decor] .dialogHeader{font-size:1.35em;border:none;padding:0 .2em .42em .06em;margin:0;gap:.34em}
+#modal [data-page=decor] #dialogTitle{display:flex;align-items:center;gap:.35em;white-space:nowrap;font-size:1em;color:var(--brown);letter-spacing:.025em}
+#modal [data-page=decor] #dialogTitle>svg{width:1.77em}
+#decorMoney,#decorMoney b,#decorInfo div small,.decorTile small{display:inline-flex;align-items:center}
+#decorMoney{margin-left:auto;font-size:.71em;background:#ffeac6;color:#8f481a;border:1px solid #ebc793;border-radius:1.6em;padding:.23em .38em .23em .46em;gap:.42em;min-height:2em;max-width:54%}
+#decorMoney b{gap:.16em;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+#decorMoney .decorGift{font-size:.88em;background:#fffaf0;border-radius:2em;color:#924824;box-shadow:0 1px 2px #ba672c44;font-weight:700;padding:.31em .54em;white-space:nowrap}
+#modal [data-page=decor] .content{gap:.72em;padding:.12em .19em .27em;overscroll-behavior:contain}
+#modal [data-page=decor] .content button:focus-visible{outline:2px solid #328983;outline-offset:-1px;filter:none}
+#decorTabs{border:1px solid #eddac0;border-radius:1.17em;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.15em;background:#f6ebda;padding:.22em}
+#decorTabs button{flex-direction:column;border:1px solid transparent;border-radius:1em;color:#7a584c;font-size:.86em;line-height:1.4;padding:.3em .08em .24em;gap:.18em;font-weight:650}
+#decorTabs button>span{display:block;width:2.55em;height:2.2em}
+#decorTabs .decorFrame{height:auto}
+#decorTabs button[aria-pressed=true]{background:linear-gradient(#e3fff4,#afe4d6);color:var(--pine);border-color:#86bfb1;box-shadow:inset 0 2px white,0 2px #659b9044}
+.decorRow,.decorTag,#decorInfo>div{display:flex;align-items:center;gap:.45em}
+#modal .decorRow strong{font-weight:800;color:var(--brown);font-size:1.03em}
+.decorRow small{font-size:.8em;color:#826960}
+.decorWide,.decorReturn{background:#fffdf7;gap:.25em;color:var(--pine);font-weight:650;border-radius:2em;border:1px solid #bbd4c8}
+.decorWide{margin-left:auto;font-size:.85em;padding:.36em .66em}
+.decorWide i[data-icon]{width:1.15em}
+#decorShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.54em}
+#decorShelf .decorTile{border-radius:1.09em;border:1.5px solid #e7d2b9;box-shadow:inset 0 -2px #f3e0ca,0 1px 2px #8e583016;padding:.46em .48em .62em;gap:.35em;display:flex;flex-direction:column;justify-content:center;min-width:0;background:linear-gradient(170deg,#fffdf6,#fff6e9);color:#6c4b42;line-height:1.28}
+#decorShelf .decorTile[aria-pressed=true]{background:linear-gradient(157deg,#edfff7,#ccf2e4);border-color:#5ea99c;box-shadow:inset 0 0 0 1px #5ea99c,inset 0 -3px #a0d7c5;color:#235f59}
+.decorSample{display:flex;align-items:center;justify-content:center;position:relative;height:clamp(76px,12vh,112px);width:100%;transition:transform .2s}
+.decorSample>svg{filter:drop-shadow(0 2px 1px #8b52201a)}
+.decorTag{justify-content:space-between;width:96%;font-size:.93em;gap:.12em;line-height:1.48}
+.decorTag b{font-weight:750}
+.decorTile small{font-size:.84em;color:#7c5b54;font-weight:650;gap:.16em}
+.decorTile small.worn{color:var(--pine)}
+.decorTile small.price{color:#994914;font-size:.98em}
+.decorTile .price i[data-icon]{width:1.15em}
+.placedTick{position:absolute;right:.54em;top:.48em;background:#47978a;color:white;border-radius:50%;line-height:1.42em;width:1.42em;font-size:.88em;font-weight:800;border:1px solid #fff}
+#box:is([data-group=window],[data-group=frame]) #decorShelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+#box:is([data-group=window],[data-group=frame]) .decorTag{flex-direction:column;font-size:.9em}
+#box[data-group=frame] .decorSample{height:clamp(62px,9.4vh,84px)}
+#box[data-group=frame] .decorSample .decorFrame{width:auto;max-width:100%}
+#box[data-group=frame] .decorLocked .decorSample{border-radius:.65em;background:repeating-linear-gradient(-45deg,#eee9e1 0 6px,#f8f4ea 6px 12px)}
+#box .decorLocked{color:#7e6c67}
+.decorLocked .albumLock{width:1.65em;color:#a39388}
+#box[data-group=window] .decorSample{height:clamp(110px,22vh,172px)}
+#box:is([data-group=cup],[data-group=lamp],[data-group=pen]) .decorSample{height:clamp(92px,18vh,156px)}
+#decorInfo{min-height:5.66em;padding:.73em .88em;background:#fff0da;border:1px solid #f1d3ad;border-radius:1em;color:var(--brown)}
+#decorInfo>div{justify-content:space-between}
+#decorInfo b{font-size:1.03em}
+#decorInfo small{gap:.18em;color:var(--pine);font-weight:700;font-size:.86em}
+#modal #decorInfo p{font:550 .92em/1.58 var(--label);color:#735a53;margin:.3em 0 0}
+#modal [data-page=decor] .dialogBtns{flex:none;gap:.73em;margin-top:.74em}
+#modal [data-page=decor] .dialogBtns button{min-height:44px;font-size:1em}
+[data-page=decor] .primary{flex:1.48;gap:.25em}
+[data-page=decor] .primary i[data-icon]{width:1.28em}
+#modal [data-page=decor] .primary:disabled{opacity:1;background:#f1eae2;border-color:#d1c3b9;box-shadow:0 3px #d7c4b6;color:#816e62;text-shadow:none}
+#modal [data-page=decor] .decorReturn{display:none}
+#modal:has([data-page=decor][data-panorama]){inset:0;margin:max(14px,env(safe-area-inset-top)) auto auto 3vw;width:max-content}
+#modal:has([data-page=decor][data-panorama])::backdrop{background:none}
+#modal .box[data-page=decor][data-panorama]{background:none;padding:0;box-shadow:none;border:none}
+#modal [data-page=decor][data-panorama]>:is(.dialogHeader,.dialogBtns,.content),#modal [data-page=decor][data-panorama]:before{display:none}
+#modal [data-page=decor][data-panorama] .decorReturn{display:flex;padding:.64em .96em;border-color:#997b6a;box-shadow:0 3px 6px #37263432}
+@media(hover:hover){
+ .decorTile:hover .decorSample{transform:translateY(-2px)}
+ #decorTabs button[aria-pressed=false]:hover{background:#fff6e8}
+}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ /* Show the right edge of the desk only when its lamp or mug was customised. */
+ body.study:not(.quiet,.decorOpen) #world:has(.roomPiece:is([data-slot=lamp],[data-slot=cup])) .studyArt{
+   left:auto;right:0;translate:none;width:138.5vw;height:min(78vw,44dvh);transform-origin:73% 55%
+ }
+ body.study:not(.quiet,.decorOpen) #world:has(.roomPiece:is([data-slot=lamp],[data-slot=cup])) .guide{left:56%;bottom:9%}
+}
+@media(orientation:landscape) and (min-width:641px){
+ #box[data-page=decor]:not([data-panorama]) #decorShelf{min-height:calc(7.04em + clamp(152px,24vh,224px));align-content:center}
+ #box:is([data-group=cup],[data-group=lamp],[data-group=pen]) .decorSample{height:clamp(110px,22vh,185px)}
+}
+@media(max-width:1100px){
+ #modal:has([data-page=decor]){--shopW:min(390px,40vw);margin-left:1.5vw}
+ #modal .box[data-page=decor]{padding:1.12em 1.1em 1.38em}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #modal:has([data-page=decor]){--shopW:min(384px,max(342px,42vw));margin-left:1vw}
+}
+@media(max-height:690px) and (orientation:landscape){
+ #box[data-page=decor]:not([data-panorama]) #decorShelf{min-height:0}
+ #modal .box[data-page=decor]{padding:1em 1.16em 1.3em;font-size:14px}
+ #modal [data-page=decor] .dialogHeader{padding-bottom:.21em}
+ #modal [data-page=decor] .content{gap:.42em}
+ #modal [data-page=decor] .dialogBtns{margin-top:.45em}
+ #modal [data-page=decor] .dialogBtns button{min-height:38px}
+ .decorSample{height:clamp(60px,11vh,80px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #decorTabs button>span{display:none}
+ #decorTabs button{padding:.52em 0}
+ #decorShelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3em}
+ #decorShelf .decorTile{padding:.28em .18em .45em}
+ .decorTag{font-size:.83em;flex-direction:column}
+ .decorSample{height:48px}
+ #modal #decorInfo{min-height:0;padding:.52em .72em}
+ .decorRow small{display:none}
+}
+@media(orientation:portrait),(max-width:640px){
+ body.decorOpen{--roomH:min(76vw,max(30dvh,100dvh - 535px));--sheetH:calc(100dvh - var(--roomH) + 3px)}
+ body.study.decorOpen #world .studyArt{inset:0 0 auto auto;min-width:100vw;width:calc(1.7747 * var(--roomH));height:var(--roomH)}
+ body.study.decorOpen #world .scenery{background:linear-gradient(#bb8260,#edcfb3)}
+ body.study.decorOpen #world .scenery:before{display:none}
+ #modal:has([data-page=decor]:not([data-panorama])){--shopW:min(100vw,520px);margin:var(--roomH) auto auto;top:-3px;max-height:var(--sheetH)}
+ #modal:has([data-page=decor]:not([data-panorama]))::backdrop{background:#1821320f}
+ #modal .box[data-page=decor]{font-size:clamp(13px,3.65vw,16px);padding:1em 1.18em 1.28em;max-height:var(--sheetH)}
+ #modal .box[data-page=decor]:not([data-panorama]){height:var(--sheetH)}
+ #modal [data-page=decor] .content{gap:.48em;flex:1}
+ #modal [data-page=decor] #decorShelf{flex:1 0 auto;align-content:center}
+ #box[data-page=decor][data-group=frame] .decorSample{height:clamp(40px,6.25vh,68px)}
+ #modal [data-page=decor] .dialogHeader{padding-bottom:.24em}
+ #decorShelf{gap:.42em}
+ .decorSample{height:clamp(56px,8.2vh,96px)}
+ #decorInfo{padding:.57em .8em;min-height:0}
+ #modal [data-page=decor] .dialogBtns{margin-top:.47em}
+ #modal [data-page=decor] .dialogBtns button{min-height:40px}
+ body.study.decorOpen:has([data-panorama]) #world .studyArt{inset:50% auto auto 50%;translate:-50% -50%;width:100vw;height:56.35vw}
+ body.study.decorOpen:has([data-panorama]) #world .scenery{background:linear-gradient(165deg,#9b6753,#4d4254)}
+}
+@media(orientation:portrait) and (max-height:760px){
+ #decorTabs button>span{display:none}
+ #decorTabs button{padding:.53em 0}
+ #decorShelf .decorTile{padding:.3em .36em .42em;gap:.22em}
+ #modal [data-page=decor] .dialogHeader{font-size:1.24em}
+ #modal .decorRow{font-size:.96em}
+ #box[data-group=frame] .decorSample{height:46px}
+}
+@media(orientation:portrait) and (max-height:637px){
+ #decorShelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3em}
+ #decorShelf .decorTile{padding:.36em .13em .5em}
+ .decorTag{font-size:.84em;flex-direction:column}
+ .decorSample{height:46px}
+ .placedTick{right:.2em;top:.2em;font-size:.66em}
+}
+@media(max-width:375px){
+ body.study:not(.quiet) #world:has(.roomPiece[data-slot=cup]) footer{gap:.35em;padding-inline:2.4vw}
+ body.study:not(.quiet) #world:has(.roomPiece[data-slot=cup]) .stats{gap:.26em;font-size:.81em}
+}
